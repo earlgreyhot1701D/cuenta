@@ -43,6 +43,11 @@ Optional, not tracked:
 - [ ] S1 pass: combined PDF of 30 invoices renders under 30 seconds, inside the 20-second page wait
 - [ ] S2 pass: Monday schedule on Vercel Hobby calls the route and rejects a call without CRON_SECRET
 - [ ] S3 pass: email link opens the preview on Eileen's iPhone, and Approve sends once
+- Spike code lives on throwaway branch spike/b1 (local, never merges into v1.1)
+- S1 local run (Dec 27, local Chrome, production build): 30 invoices became 30 pages, 522 KB, cold 0.8 s, warm 0.4 s, page load 0.2 s. Not the pass: the Vercel preview run is waiting on the Deployment Protection choice
+- S1 finding for B3: styles/print.css only breaks pages inside one invoice, so the week page must add a break between invoices
+- S2 local run (Dec 27): stub route gave 200 with the secret, 401 with none or a wrong one. Not the pass: preview run waiting on CRON_SECRET and the protection choice
+- S2: Vercel runs cron jobs only on production, so the schedule actually firing gets checked after the first production deploy
 
 ## Phase 5: Build (B2 to B6)
 - [ ] B2 pass: roundup table, week selection (Monday through Sunday, late-invoice safety net), invoice list and totals, unit tests
