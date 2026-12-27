@@ -38,3 +38,9 @@ next-env.d.ts
 /demo-raw/
 /devpost/demo.mp4
 /devpost/demo-narrated.mp4
+
+# Course skills installed locally: not part of the app
+/.agents/
+/.claude/
+/agent/
+/skills-lock.json
